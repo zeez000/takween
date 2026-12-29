@@ -79,6 +79,12 @@
   .header .navigation .nav-cta { margin-top: 12px; padding: 15px 18px; text-align: center; background: var(--red); border-color: var(--red); color: #09090b; font-weight: 600; }
   .header .navigation { font-size: 1rem; }
   .home .service-card p { min-height: 0; }
+  /* Keep the phone page compact. */
+  .home .section { padding-block: 54px; }
+  .home .card-number { margin-bottom: 18px; }
+  .home .step-number { margin-bottom: 14px; }
+  .home .portfolio-empty .outline-part { display: none; }
+  .home .placeholder { padding: 24px; }
   .material-guide, .faq-layout { grid-template-columns: 1fr; }
   .faq-layout { gap: 0; }
   .material-guide { margin-top: 40px; }
@@ -87,6 +93,9 @@
   .footer-bottom { align-items: flex-start; }
 }
 @media (max-width: 480px) {
-  .need-list, .home .process-grid { grid-template-columns: 1fr; }
-  .need-list button { min-height: 48px; }
+  .need-list { gap: 8px; }
+  .need-list button { padding: 10px 12px; }
 }
+
+/* The static fallback is not sticky, so its sticky offset must not push it over the next band. */
+.home .assembly-static .assembly-stage { top: 0; }
