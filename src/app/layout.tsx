@@ -8,6 +8,7 @@ import "@fontsource/space-grotesk/latin-500.css";
 import "@fontsource/space-grotesk/latin-700.css";
 import "./globals.css";
 import "./cinematic.css";
+import "./home.css";
 const seo = getSeoConfig();
 const socialImage={url:'/takween-social.png',width:1200,height:630,type:'image/png',alt:'TAKWEEN LABS red layered T emblem on graphite. You name it. We make it. Foundation preview.'};
 export const metadata:Metadata={

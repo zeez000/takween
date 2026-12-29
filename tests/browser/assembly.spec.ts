@@ -71,7 +71,7 @@ test("reduced motion stays static with no WebGL scene and quote remains availabl
  await page.emulateMedia({reducedMotion:"reduce"});await page.goto("/#assembly");
  await expect(page.getByText("Reduced motion: static illustration.",{exact:false})).toBeVisible();
  await expect(page.locator("#assembly canvas")).toHaveCount(0);
- await page.getByRole("navigation").getByRole("link",{name:"Your project"}).count();
+ await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Discuss a part"}).count();
  await page.locator("#quote").scrollIntoViewIfNeeded();await expect(page.getByRole("link",{name:"Email TAKWEEN LABS"})).toBeVisible();await expect(page.getByRole("link",{name:"Email TAKWEEN LABS"})).toHaveAttribute("href","mailto:takweenlabs.in@gmail.com");
 });
 

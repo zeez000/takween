@@ -1,3 +1,5 @@
+/** Placeholder for a specification the owner has not confirmed. Replace it to publish the value. */
+export const UNCONFIRMED = "To be confirmed";
 export const site = {
   name: "TAKWEEN",
   descriptor: "3D PRINTING STUDIO",
@@ -8,7 +10,7 @@ export const site = {
   enquiryEmail: "takweenlabs.in@gmail.com",
   capabilities: {
     technology: "Plastic FDM", materials: ["PLA", "PETG"],
-    buildVolume: "To be confirmed", layerHeights: "To be confirmed",
+    buildVolume: UNCONFIRMED as string, layerHeights: UNCONFIRMED as string,
     dimensionalTolerance: "Reviewed for each design",
     turnaround: "Confirmed with each quotation"
   },
@@ -25,7 +27,7 @@ export const site = {
 } as const;
 export const navigation = [
   {href:"#services",label:"Services"}, {href:"#process",label:"Process"},
-  {href:"#materials",label:"Materials"}, {href:"#quote",label:"Your project"}
+  {href:"#materials",label:"Materials"}, {href:"#questions",label:"Questions"}
 ];
 export const serviceCategories = [
   {number:"01",title:"Prototypes & concepts",description:"Explore form, fit and assembly before committing to the next manufacturing step.",example:"Enclosures / concept models"},
