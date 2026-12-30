@@ -238,8 +238,8 @@ test("hero returns reliably after repeated internal navigation and browser back"
  for(let iteration=0;iteration<3;iteration++){
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute('data-ready','true',{timeout:45000});
-  await page.getByRole('link',{name:'Operations preview',exact:false}).click();
-  await expect(page).toHaveURL(/\/admin$/);
+  await page.getByRole('link',{name:'See tracking status',exact:false}).click();
+  await expect(page).toHaveURL(/\/track$/);
   await page.goBack();
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute('data-ready','true',{timeout:45000});

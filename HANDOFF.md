@@ -19,3 +19,18 @@ Pending: full browser/visual verification, release documentation, checkpoint com
 Latest milestone: 24 focused browser checks and 4 targeted corrected entry/contact checks passed. Full final run session 70656, artifacts/stage1-final-browser.log. Tests now assert manual contact, summary_large_image and two exact official mailto links. Owner selected existing free workers.dev URL. See docs/STAGE_1_RELEASE_CANDIDATE.md for rollback and pending approval gates. No production changes.
 
 Final local verification: 65 browser tests passed, 13 existing project-conditional skips (3.3 minutes). Fresh lint and TypeScript passed. Delta secret-pattern scan: 15 files, no findings. Public animations, operational form and migrations unchanged. Mobile/desktop manual-contact screenshots in artifacts/stage1-final-browser. Ready for checkpoint/push and fresh CI, not deployment.
+
+## Customer homepage pass, 29 December 2026
+
+Branch improve/customer-site, based on 17f7246. Not pushed, merged or deployed when written.
+
+- Added src/app/home.css. Tailwind's reset had removed paragraph and heading spacing across the homepage; this restores it and enlarges 9-11px labels.
+- Added a material guide, an FAQ and a copyable email outline. None of them collects or sends data.
+- Merged the portfolio, tracking and catalogue placeholders into one section, and shortened repeated disclaimers.
+- Build volume and layer heights appear automatically once UNCONFIRMED is replaced in src/config/site.ts.
+- Removed the public footer link to /admin. The page itself is unchanged.
+- Gear, T emblem, API, database and enquiry form code are unchanged.
+
+### Publishing, 30 December 2026
+
+The owner connected the takween-labs-preview Worker to this repository with improve/customer-site as its production branch. Every push to that branch now builds and publishes the live site. Enquiry, operations and indexing gates remain off in wrangler.jsonc.

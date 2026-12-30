@@ -1,0 +1,101 @@
+/* Customer homepage refinements. The hero emblem and assembly chapter keep their own styles. */
+
+/* Tailwind's reset removes default paragraph and heading margins; restore a rhythm. */
+.home .section h3 { margin-bottom: 12px; }
+.home .section p:not(:last-child) { margin-bottom: 18px; }
+.home .section .eyebrow:not(:last-child) { margin-bottom: 24px; }
+.home .about-copy .large-copy { margin-bottom: 24px; }
+.home h2 { font-weight: 500; }
+.home .hero-prelude { margin-bottom: 16px; }
+.home .hero-description { margin-bottom: 30px; }
+.home .quote-form .button { margin-block: 4px 16px; }
+
+/* Small labels were 9-11px; keep them readable. */
+.home .eyebrow, .home .card-number, .home .step-number { font-size: .75rem; }
+.home .hero-prelude, .home .hero-footnote, .home .card-footer, .home .principles-inner { font-size: .72rem; }
+.home .pill, .home .capability-tags small { font-size: .7rem; }
+.home .form-note { font-size: .8rem; }
+.home .service-card p { min-height: 78px; font-size: .95rem; }
+.home .process-grid p, .home .material-list p, .home .quote-aside p { font-size: .95rem; }
+.home .assembly-chapter .eyebrow { font-size: .62rem; }
+
+.header .nav-cta { white-space: nowrap; }
+.capability-note { margin-top: 16px; }
+.coming-next { margin-top: 16px; }
+
+.material-guide {
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  margin-top: 64px; border: 1px solid var(--line); background: var(--panel);
+}
+.material-guide > div { padding: 32px; }
+.need-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.need-list button {
+  min-height: 60px; padding: 12px 16px; text-align: left;
+  border: 1px solid #3a3840; background: transparent; color: var(--text);
+  font-size: .9rem; line-height: 1.4; transition: border-color .2s, background .2s;
+}
+.need-list button:hover { border-color: #8d3a42; }
+.need-list button[aria-pressed="true"] { border-color: var(--red); background: #2a1217; }
+.material-answer { border-left: 1px solid var(--line); min-height: 300px; }
+.home .material-guide .material-answer-label { margin-bottom: 4px; font-size: .9rem; }
+.home .material-guide .material-answer-name {
+  margin-bottom: 16px; color: var(--red);
+  font: 700 clamp(2.4rem, 5vw, 3.8rem)/1.05 "Space Grotesk", Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  min-height: 64px; padding-block: 18px; cursor: pointer; list-style: none;
+  font: 500 1.1rem/1.4 "Space Grotesk", Arial, sans-serif;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: var(--red); font-size: 1.5rem; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list summary:hover { color: #ff8a8e; }
+.home .faq-list p { max-width: 600px; margin-bottom: 24px; }
+
+.brief-template { margin: 24px 0; border: 1px solid #45424a; background: #18181c; }
+.brief-template pre {
+  margin: 0; padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere;
+  color: #d8d4da; font: .85rem/1.9 monospace;
+}
+.brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 20px; border-top: 1px solid #45424a; font-size: .85rem; }
+.home .quote-form .brief-actions .button { margin: 0; }
+.contact-address { overflow-wrap: anywhere; }
+
+.footer-top-link { padding-block: 6px; }
+.footer-top-link:hover { color: var(--red); }
+.footer-bottom { font-size: .8rem; align-items: center; }
+
+@media (max-width: 1020px) {
+  .header .navigation .nav-cta { display: inline-block; }
+  .faq-layout { gap: 40px; }
+}
+@media (max-width: 760px) {
+  .header .navigation .nav-cta { margin-top: 12px; padding: 15px 18px; text-align: center; background: var(--red); border-color: var(--red); color: #09090b; font-weight: 600; }
+  .header .navigation { font-size: 1rem; }
+  .home .service-card p { min-height: 0; }
+  /* Keep the phone page compact. */
+  .home .section { padding-block: 54px; }
+  .home .card-number { margin-bottom: 18px; }
+  .home .step-number { margin-bottom: 14px; }
+  .home .portfolio-empty .outline-part { display: none; }
+  .home .placeholder { padding: 24px; }
+  .material-guide, .faq-layout { grid-template-columns: 1fr; }
+  .faq-layout { gap: 0; }
+  .material-guide { margin-top: 40px; }
+  .material-guide > div { padding: 22px; }
+  .material-answer { border-left: 0; border-top: 1px solid var(--line); min-height: 290px; }
+  .footer-bottom { align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .need-list { gap: 8px; }
+  .need-list button { padding: 10px 12px; }
+}
+
+/* The static fallback is not sticky, so its sticky offset must not push it over the next band. */
+.home .assembly-static .assembly-stage { top: 0; }

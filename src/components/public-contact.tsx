@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import dynamic from 'next/dynamic';
+import {BriefTemplate} from '@/components/brief-template';
 import {site} from '@/config/site';
 const OperationalForm=dynamic(()=>import('@/components/quote-form').then(m=>m.QuoteForm));
 
@@ -23,10 +24,11 @@ export function PublicContact(){
   return <div className="quote-form" aria-labelledby="manual-contact-title">
     <p className="eyebrow">CONTACT THE STUDIO</p>
     <h3 id="manual-contact-title">Tell us what you have in mind.</h3>
-    <p>Email your idea, intended use, approximate dimensions and quantity. We can discuss the next steps personally.</p>
+    <p>Copy the outline, fill in what you know and email it to us. Leave gaps where you are not sure.</p>
+    <BriefTemplate/>
     <a className="button" href={`mailto:${site.enquiryEmail}`}>Email TAKWEEN LABS ↗</a>
-    <p style={{overflowWrap:'anywhere'}}>{site.enquiryEmail}</p>
-    <p className="form-note">Opens your email app. Write and send your message there. This website does not submit enquiries or upload files in this preview.</p>
-    <p className="form-note">Email starts a conversation, not an order or a confirmed quotation. Availability, feasibility and pricing require manual review.</p>
+    <p className="contact-address">{site.enquiryEmail}</p>
+    <p className="form-note">The button opens your email app, and you send the message from there. This website does not submit enquiries or upload files.</p>
+    <p className="form-note">An email starts a conversation, not an order. Feasibility, price and timing are confirmed personally.</p>
   </div>;
 }
