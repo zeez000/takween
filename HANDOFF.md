@@ -30,3 +30,7 @@ Branch improve/customer-site, based on 17f7246. Not pushed, merged or deployed w
 - Build volume and layer heights appear automatically once UNCONFIRMED is replaced in src/config/site.ts.
 - Removed the public footer link to /admin. The page itself is unchanged.
 - Gear, T emblem, API, database and enquiry form code are unchanged.
+
+### Publishing, 30 December 2026
+
+The owner connected the takween-labs-preview Worker to this repository with improve/customer-site as its production branch. Every push to that branch now builds and publishes the live site. Enquiry, operations and indexing gates remain off in wrangler.jsonc.
